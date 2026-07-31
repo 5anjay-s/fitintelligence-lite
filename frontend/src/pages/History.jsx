@@ -52,8 +52,8 @@ export default function History() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-5 h-5 text-gray-400 animate-spin" />
-        <span className="ml-2 text-sm text-gray-500">Loading...</span>
+        <Loader2 className="w-5 h-5 text-text-muted animate-spin" />
+        <span className="ml-2 text-sm text-text-tertiary">Loading...</span>
       </div>
     );
   }
@@ -61,10 +61,10 @@ export default function History() {
   if (error) {
     return (
       <div className="max-w-md mx-auto text-center py-20">
-        <p className="text-sm text-error mb-4">{error}</p>
+        <p className="text-sm text-error-text mb-4">{error}</p>
         <button
           onClick={fetchHistory}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-white text-sm font-medium rounded-lg hover:bg-accent-hover transition-colors"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           Retry
@@ -82,12 +82,12 @@ export default function History() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">History</h1>
-          <p className="mt-1 text-sm text-gray-500">{stats.total} records</p>
+          <h1 className="text-2xl font-semibold text-text-primary">History</h1>
+          <p className="mt-1 text-sm text-text-tertiary">{stats.total} records</p>
         </div>
         <button
           onClick={fetchHistory}
-          className="p-2 rounded-lg border border-gray-200 bg-white text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-colors shadow-card"
+          className="p-2 rounded-lg border border-border bg-surface-2 text-text-muted hover:text-text-secondary hover:bg-surface-3 transition-colors"
           aria-label="Refresh"
         >
           <RefreshCw className="w-4 h-4" />
@@ -106,17 +106,17 @@ export default function History() {
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by exercise or date..."
-            className="w-full pl-9 pr-4 py-2 bg-white border border-gray-200 rounded-card text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-colors"
+            className="w-full pl-9 pr-4 py-2 bg-surface-1 border border-border rounded-card text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-colors"
             aria-label="Search records"
           />
         </div>
-        <div className="flex gap-1 p-1 bg-gray-100 rounded-card">
+        <div className="flex gap-1 p-1 bg-surface-2 border border-border rounded-card">
           {[
             { id: 'all', label: 'All' },
             { id: 'analysis', label: 'Analysis' },
@@ -127,8 +127,8 @@ export default function History() {
               onClick={() => setFilter(f.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                 filter === f.id
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'bg-surface-4 text-text-primary'
+                  : 'text-text-muted hover:text-text-secondary'
               }`}
             >
               {f.label}
@@ -139,50 +139,50 @@ export default function History() {
 
       {/* Table */}
       {filtered.length === 0 ? (
-        <div className="text-center py-16 bg-white border border-gray-200 rounded-card">
-          <p className="text-sm text-gray-500">
+        <div className="text-center py-16 bg-surface-1 border border-border rounded-card">
+          <p className="text-sm text-text-tertiary">
             {records.length === 0
               ? 'No records yet. Start by analyzing a workout.'
               : 'No records match your search.'}
           </p>
         </div>
       ) : (
-        <div className="bg-white border border-gray-200 rounded-card shadow-card overflow-hidden">
+        <div className="bg-surface-1 border border-border rounded-card shadow-card overflow-hidden">
           {/* Table Header */}
-          <div className="grid grid-cols-[1fr_100px_80px_140px] gap-4 px-5 py-3 bg-gray-50 border-b border-gray-200">
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Exercise</span>
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Type</span>
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Score</span>
-            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider text-right">Date</span>
+          <div className="grid grid-cols-[1fr_100px_80px_140px] gap-4 px-5 py-3 bg-surface-2 border-b border-border">
+            <span className="text-xs font-medium text-text-muted uppercase tracking-wider">Exercise</span>
+            <span className="text-xs font-medium text-text-muted uppercase tracking-wider">Type</span>
+            <span className="text-xs font-medium text-text-muted uppercase tracking-wider">Score</span>
+            <span className="text-xs font-medium text-text-muted uppercase tracking-wider text-right">Date</span>
           </div>
 
           {/* Rows */}
           {filtered.map((record, i) => (
             <div
               key={record.id}
-              className={`grid grid-cols-[1fr_100px_80px_140px] gap-4 px-5 py-3 items-center border-b border-gray-100 last:border-0 ${
-                i % 2 === 1 ? 'bg-gray-50/50' : ''
+              className={`grid grid-cols-[1fr_100px_80px_140px] gap-4 px-5 py-3 items-center border-b border-border-subtle last:border-0 ${
+                i % 2 === 1 ? 'bg-surface-0/50' : ''
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className={`w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 ${
-                  record.type === 'analysis' ? 'bg-blue-50 border border-blue-100' : 'bg-green-50 border border-green-100'
+                  record.type === 'analysis' ? 'bg-accent-muted' : 'bg-success-muted'
                 }`}>
                   {record.type === 'analysis' ? (
-                    <Target className="w-3.5 h-3.5 text-accent" />
+                    <Target className="w-3.5 h-3.5 text-accent-text" />
                   ) : (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-success" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-success-text" />
                   )}
                 </div>
-                <span className="text-sm font-medium text-gray-900 capitalize truncate">
+                <span className="text-sm font-medium text-text-primary capitalize truncate">
                   {record.exercise}
                 </span>
               </div>
 
               <span className={`text-xs font-medium px-2 py-0.5 rounded-md w-fit ${
                 record.type === 'analysis'
-                  ? 'bg-blue-50 text-accent border border-blue-100'
-                  : 'bg-green-50 text-success border border-green-100'
+                  ? 'bg-accent-muted text-accent-text'
+                  : 'bg-success-muted text-success-text'
               }`}>
                 {record.type === 'analysis' ? 'Analysis' : 'Check-in'}
               </span>
@@ -190,16 +190,16 @@ export default function History() {
               <div>
                 {record.type === 'analysis' && record.score != null ? (
                   <span className={`text-sm font-semibold ${
-                    record.score >= 7 ? 'text-success' : record.score >= 4 ? 'text-warning' : 'text-error'
+                    record.score >= 7 ? 'text-success-text' : record.score >= 4 ? 'text-warning-text' : 'text-error-text'
                   }`}>
                     {record.score}/10
                   </span>
                 ) : (
-                  <span className="text-xs text-gray-400">—</span>
+                  <span className="text-xs text-text-muted">—</span>
                 )}
               </div>
 
-              <span className="text-xs text-gray-500 text-right">
+              <span className="text-xs text-text-tertiary text-right">
                 {new Date(record.timestamp).toLocaleDateString('en-US', {
                   month: 'short',
                   day: 'numeric',
@@ -217,9 +217,9 @@ export default function History() {
 
 function StatCard({ label, value }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-card p-4 shadow-card">
-      <p className="text-xs text-gray-500 mb-1">{label}</p>
-      <p className="text-xl font-semibold text-gray-900">{value}</p>
+    <div className="bg-surface-1 border border-border rounded-card p-4 shadow-card">
+      <p className="text-xs text-text-muted mb-1">{label}</p>
+      <p className="text-xl font-semibold text-text-primary">{value}</p>
     </div>
   );
 }

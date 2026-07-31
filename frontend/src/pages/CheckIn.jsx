@@ -49,8 +49,8 @@ export default function CheckIn() {
       className="max-w-md mx-auto"
     >
       <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-gray-900">Check-In</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-semibold text-text-primary">Check-In</h1>
+        <p className="mt-1 text-sm text-text-tertiary">
           Log your gym attendance with a quick photo.
         </p>
       </div>
@@ -60,12 +60,12 @@ export default function CheckIn() {
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6 flex items-start gap-3 px-4 py-3 bg-green-50 border border-green-100 rounded-card"
+          className="mb-6 flex items-start gap-3 px-4 py-3 bg-success-muted border border-success/20 rounded-card"
         >
-          <CheckCircle2 className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
+          <CheckCircle2 className="w-5 h-5 text-success-text flex-shrink-0 mt-0.5" />
           <div>
-            <p className="text-sm font-medium text-gray-900">Check-in recorded</p>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <p className="text-sm font-medium text-text-primary">Check-in recorded</p>
+            <p className="text-xs text-text-tertiary mt-0.5">
               {new Date(success.timestamp).toLocaleString()} — {success.exercise}
             </p>
           </div>
@@ -75,14 +75,14 @@ export default function CheckIn() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Photo */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-text-secondary mb-2">
             Photo
           </label>
           <div
-            className={`border rounded-card p-6 text-center cursor-pointer transition-colors ${
+            className={`border rounded-card p-6 text-center cursor-pointer transition-all duration-200 ${
               preview
-                ? 'border-accent bg-blue-50/30'
-                : 'border-gray-200 bg-white hover:border-gray-300'
+                ? 'border-accent bg-accent-muted'
+                : 'border-border bg-surface-1 hover:border-border-strong'
             }`}
             onClick={() => document.getElementById('checkin-file').click()}
             onKeyDown={(e) => {
@@ -99,15 +99,15 @@ export default function CheckIn() {
                   alt="Check-in preview"
                   className="max-h-48 mx-auto rounded-md"
                 />
-                <p className="mt-3 text-xs text-gray-500">Click to change</p>
+                <p className="mt-3 text-xs text-text-muted">Click to change</p>
               </div>
             ) : (
               <div className="py-4">
-                <Camera className="w-6 h-6 text-gray-400 mx-auto mb-3" />
-                <p className="text-sm font-medium text-gray-700">
+                <Camera className="w-6 h-6 text-text-muted mx-auto mb-3" />
+                <p className="text-sm font-medium text-text-secondary">
                   Take a selfie or upload
                 </p>
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="mt-1 text-xs text-text-muted">
                   Quick snap to log your visit
                 </p>
               </div>
@@ -125,8 +125,8 @@ export default function CheckIn() {
 
         {/* Exercise (optional) */}
         <div>
-          <label htmlFor="checkin-exercise" className="block text-sm font-medium text-gray-700 mb-2">
-            Workout focus <span className="text-gray-400 font-normal">(optional)</span>
+          <label htmlFor="checkin-exercise" className="block text-sm font-medium text-text-secondary mb-2">
+            Workout focus <span className="text-text-muted font-normal">(optional)</span>
           </label>
           <input
             id="checkin-exercise"
@@ -134,13 +134,13 @@ export default function CheckIn() {
             value={exercise}
             onChange={(e) => setExercise(e.target.value)}
             placeholder="e.g., Legs, Upper body, Cardio"
-            className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-card text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-colors"
+            className="w-full px-4 py-2.5 bg-surface-1 border border-border rounded-card text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-colors"
           />
         </div>
 
         {/* Error */}
         {error && (
-          <div className="flex items-center gap-2 px-4 py-3 bg-red-50 border border-red-100 rounded-card text-sm text-error">
+          <div className="flex items-center gap-2 px-4 py-3 bg-error-muted border border-error/20 rounded-card text-sm text-error-text">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             {error}
           </div>
@@ -150,7 +150,7 @@ export default function CheckIn() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full flex items-center justify-center gap-2 px-5 py-2.5 bg-accent text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full flex items-center justify-center gap-2 px-5 py-2.5 bg-accent text-white text-sm font-medium rounded-lg hover:bg-accent-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
             <>

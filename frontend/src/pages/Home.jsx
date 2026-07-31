@@ -12,13 +12,13 @@ export default function Home() {
         transition={{ duration: 0.5 }}
         className="text-center pt-12 pb-4"
       >
-        <p className="text-[13px] font-medium text-accent mb-4 tracking-wide uppercase">
+        <p className="text-[13px] font-medium text-accent-text mb-4 tracking-wide uppercase">
           AI-Powered Form Analysis
         </p>
-        <h1 className="text-4xl md:text-[56px] font-bold text-gray-900 leading-[1.1] tracking-tight max-w-3xl mx-auto">
+        <h1 className="text-4xl md:text-[56px] font-bold text-text-primary leading-[1.1] tracking-tight max-w-3xl mx-auto">
           Better workouts through intelligent feedback
         </h1>
-        <p className="mt-6 text-lg text-gray-500 max-w-xl mx-auto leading-relaxed">
+        <p className="mt-6 text-lg text-text-secondary max-w-xl mx-auto leading-relaxed">
           Upload a photo of your exercise form. Get instant scoring, 
           detailed feedback, and actionable improvements powered by AI.
         </p>
@@ -26,14 +26,14 @@ export default function Home() {
         <div className="mt-10 flex items-center justify-center gap-4">
           <Link
             to="/analyze"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-white text-sm font-medium rounded-lg hover:bg-accent-hover transition-colors"
           >
             Start Analysis
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             to="/history"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-gray-700 text-sm font-medium rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors shadow-card"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-surface-2 text-text-secondary text-sm font-medium rounded-lg border border-border hover:bg-surface-3 hover:text-text-primary transition-colors"
           >
             View History
           </Link>
@@ -71,14 +71,14 @@ export default function Home() {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="text-center"
       >
-        <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-4">
+        <p className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4">
           Built with
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           {['Amazon Bedrock', 'Amazon S3', 'DynamoDB', 'EC2', 'API Gateway', 'Amplify'].map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1.5 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded-md"
+              className="px-3 py-1.5 text-xs font-medium text-text-tertiary bg-surface-2 border border-border rounded-md"
             >
               {tech}
             </span>
@@ -91,12 +91,12 @@ export default function Home() {
 
 function FeatureCard({ icon: Icon, title, description }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-card p-6 shadow-card hover:shadow-card-hover transition-shadow">
-      <div className="w-9 h-9 rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-center mb-4">
-        <Icon className="w-4 h-4 text-gray-600" />
+    <div className="bg-surface-1 border border-border rounded-card p-6 shadow-card hover:shadow-card-hover hover:border-border-strong transition-all duration-200">
+      <div className="w-9 h-9 rounded-lg bg-surface-3 border border-border flex items-center justify-center mb-4">
+        <Icon className="w-4 h-4 text-text-secondary" />
       </div>
-      <h3 className="font-semibold text-gray-900 text-[15px] mb-2">{title}</h3>
-      <p className="text-sm text-gray-500 leading-relaxed">{description}</p>
+      <h3 className="font-semibold text-text-primary text-[15px] mb-2">{title}</h3>
+      <p className="text-sm text-text-tertiary leading-relaxed">{description}</p>
     </div>
   );
 }

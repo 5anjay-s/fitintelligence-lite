@@ -53,8 +53,8 @@ export default function Analyze() {
       className="max-w-xl mx-auto"
     >
       <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-gray-900">Analyze Workout</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-semibold text-text-primary">Analyze Workout</h1>
+        <p className="mt-1 text-sm text-text-tertiary">
           Upload a photo and select your exercise for AI-powered form feedback.
         </p>
       </div>
@@ -62,14 +62,14 @@ export default function Analyze() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Upload Area */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-text-secondary mb-2">
             Photo
           </label>
           <div
-            className={`relative border rounded-card p-6 text-center cursor-pointer transition-colors ${
+            className={`relative border rounded-card p-6 text-center cursor-pointer transition-all duration-200 ${
               preview
-                ? 'border-accent bg-blue-50/30'
-                : 'border-gray-200 bg-white hover:border-gray-300'
+                ? 'border-accent bg-accent-muted'
+                : 'border-border bg-surface-1 hover:border-border-strong'
             }`}
             onClick={() => document.getElementById('file-input').click()}
             onKeyDown={(e) => {
@@ -86,15 +86,15 @@ export default function Analyze() {
                   alt="Workout preview"
                   className="max-h-56 mx-auto rounded-md"
                 />
-                <p className="mt-3 text-xs text-gray-500">Click to change file</p>
+                <p className="mt-3 text-xs text-text-muted">Click to change file</p>
               </div>
             ) : (
               <div className="py-6">
-                <Upload className="w-6 h-6 text-gray-400 mx-auto mb-3" />
-                <p className="text-sm font-medium text-gray-700">
+                <Upload className="w-6 h-6 text-text-muted mx-auto mb-3" />
+                <p className="text-sm font-medium text-text-secondary">
                   Click to upload
                 </p>
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="mt-1 text-xs text-text-muted">
                   JPEG, PNG, or WebP up to 10MB
                 </p>
               </div>
@@ -111,7 +111,7 @@ export default function Analyze() {
 
         {/* Exercise Select */}
         <div>
-          <label htmlFor="exercise-select" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="exercise-select" className="block text-sm font-medium text-text-secondary mb-2">
             Exercise
           </label>
           <div className="relative">
@@ -119,20 +119,20 @@ export default function Analyze() {
               id="exercise-select"
               value={exercise}
               onChange={(e) => setExercise(e.target.value)}
-              className="w-full appearance-none px-4 py-2.5 bg-white border border-gray-200 rounded-card text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-colors"
+              className="w-full appearance-none px-4 py-2.5 bg-surface-1 border border-border rounded-card text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-colors"
             >
               <option value="">Select exercise type</option>
               {exercises.map((ex) => (
                 <option key={ex.id} value={ex.id}>{ex.label}</option>
               ))}
             </select>
-            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted pointer-events-none" />
           </div>
         </div>
 
         {/* Error */}
         {error && (
-          <div className="flex items-center gap-2 px-4 py-3 bg-red-50 border border-red-100 rounded-card text-sm text-error">
+          <div className="flex items-center gap-2 px-4 py-3 bg-error-muted border border-error/20 rounded-card text-sm text-error-text">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             {error}
           </div>
@@ -142,7 +142,7 @@ export default function Analyze() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full flex items-center justify-center gap-2 px-5 py-2.5 bg-accent text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full flex items-center justify-center gap-2 px-5 py-2.5 bg-accent text-white text-sm font-medium rounded-lg hover:bg-accent-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
             <>

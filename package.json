@@ -1,0 +1,7 @@
+{
+  "name": "fitintelligence-lite",
+  "version": "1.0.0",
+  "description": "FitIntelligence Lite - AI-powered workout analysis MVP",
+  "private": true,
+  "workspaces": ["frontend", "backend"]
+}
